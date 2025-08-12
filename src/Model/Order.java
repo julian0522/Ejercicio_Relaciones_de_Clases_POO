@@ -1,9 +1,11 @@
+package Model;
+
 public class Order {
     private Integer orderNumber;
-    private String status;
+    private OrderStatus status;
     private OrderItem[] items;
 
-    public Order(Integer orderNumber, String status, Integer numItems) {
+    public Order(Integer orderNumber, OrderStatus status, Integer numItems) {
         this.orderNumber = orderNumber;
         this.status = status;
         this.items = new OrderItem[numItems];
@@ -13,8 +15,12 @@ public class Order {
         return orderNumber;
     }
 
-    public String getStatus() {
+    public OrderStatus getStatus() {
         return status;
+    }
+
+    public void setStatus(OrderStatus status) {
+        this.status = status;
     }
 
     public void addItem(OrderItem item) {

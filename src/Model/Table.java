@@ -1,10 +1,12 @@
+package Model;
+
 public class Table {
     private Integer tableNumber;
     private Integer capacity;
     private boolean isOcupied;
     private Order currentOrder; // Relacion de (Asociacion)
 
-    public Table(Integer tableNumber, Integer capacity){
+    public Table(Integer tableNumber, Integer capacity) {
         this.tableNumber = tableNumber;
         this.capacity = capacity;
         isOcupied = false;
@@ -18,7 +20,7 @@ public class Table {
         return capacity;
     }
 
-    public boolean isOccupied(){
+    public boolean isOccupied() {
         return isOcupied;
     }
 
@@ -26,17 +28,17 @@ public class Table {
         this.isOcupied = isOcupied;
     }
 
-    public void assignOrder( Order order){
+    public void assignOrder(Order order) {
         this.currentOrder = order;
         this.isOcupied = true;
     }
 
-    public void clearTable(){
+    public void clearTable() {
         this.currentOrder = null;
         this.isOcupied = false;
     }
 
-    public Order getCurrentOrder(){
+    public Order getCurrentOrder() {
         return currentOrder;
     }
 }

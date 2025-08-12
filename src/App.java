@@ -1,6 +1,15 @@
+import Model.Employee;
+import Model.Menu;
+import Model.MenuItem;
+import Model.Order;
+import Model.OrderItem;
+import Model.Restaurant;
+import Model.Table;
+import Model.OrderStatus;
+
 public class App {
     public static void main(String[] args) throws Exception {
-        
+
         // Creamos varios objetos de tipo MenuItem
         var menuItems = new MenuItem[4];
         menuItems[0] = new MenuItem("Bandeja Paisa", 25_000d);
@@ -18,7 +27,8 @@ public class App {
         tables[0] = new Table(3, 6);
         tables[0] = new Table(4, 10);
 
-        // 4. Crear un array de objetos Employee y usarlo para crear el objeto Restaurant
+        // 4. Crear un array de objetos Employee y usarlo para crear el objeto
+        // Restaurant
         var employees = new Employee[2];
         employees[0] = new Employee("Julian");
         employees[1] = new Employee("Maria");
@@ -29,8 +39,8 @@ public class App {
         // 6. Llamar a restaurant.displayMenu()
         restaurant.displayMenu();
 
-         // 7. Crear un objeto Order con tamaño máximo de ítems (ej. 5)
-        var order1 = new Order(1, "active", 4);
+        // 7. Crear un objeto Order con tamaño máximo de ítems (ej. 5)
+        var order1 = new Order(1, OrderStatus.IN_PROGRESS, 4);
 
         // 8. Buscar MenuItems en el menú y crear objetos OrderItem
         MenuItem foundItem1 = menu.findItem("sancocho");
@@ -48,14 +58,14 @@ public class App {
 
         // 9. Buscar una mesa en el restaurante y asignarle el pedido
         Table assignedTable = restaurant.findTable(2);
-        if (assignedTable != null){
+        if (assignedTable != null) {
             assignedTable.assignOrder(order1);
         }
 
         // 10. Llamar a order.displayDetails() y order.calculateTotal()
         System.out.println("\n--- Detalles del pedido ---");
         order1.displayDetails();
-        System.out.printf("Total a pagar: $ %,.2f" , order1.calculateTotal());
+        System.out.printf("Total a pagar: $ %,.2f", order1.calculateTotal());
 
     }
 }

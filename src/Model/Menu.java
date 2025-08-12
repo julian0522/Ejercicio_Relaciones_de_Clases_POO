@@ -1,3 +1,5 @@
+package Model;
+
 public class Menu {
     private String name;
     private MenuItem[] items; // Relacion de (AGREGACION)
@@ -13,6 +15,10 @@ public class Menu {
 
     public MenuItem[] getItems() {
         return items;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 
     public void displayItems() {
